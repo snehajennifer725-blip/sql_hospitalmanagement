@@ -1,0 +1,67 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36" version="29.5.2">
+  <diagram name="Healthcare ERD" id="0">
+    <mxGraphModel dx="1303" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="patients" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Patients&#xa;PK patient_id&#xa;name&#xa;age&#xa;gender" vertex="1">
+          <mxGeometry height="120" width="200" x="60" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="doctors" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Doctors&#xa;PK doctor_id&#xa;doctor_name&#xa;phone" vertex="1">
+          <mxGeometry height="120" width="200" x="360" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="departments" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Departments&#xa;PK department_id&#xa;department_name" vertex="1">
+          <mxGeometry height="120" width="200" x="660" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="appointments" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Appointments&#xa;PK appointment_id&#xa;FK patient_id&#xa;FK doctor_id&#xa;FK department_id&#xa;date&#xa;time" vertex="1">
+          <mxGeometry height="140" width="220" x="360" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="payments" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Payments&#xa;PK payment_id&#xa;FK appointment_id&#xa;amount" vertex="1">
+          <mxGeometry height="120" width="200" x="360" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="medicines" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Medicines&#xa;PK medicine_id&#xa;medicine_name&#xa;price" vertex="1">
+          <mxGeometry height="120" width="200" x="660" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="prescriptions" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Prescriptions&#xa;PK prescription_id&#xa;FK appointment_id&#xa;FK medicine_id" vertex="1">
+          <mxGeometry height="120" width="220" x="660" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="specializations" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Specializations&#xa;PK specialization_id&#xa;specialization_name" vertex="1">
+          <mxGeometry height="120" width="200" x="60" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="doctor_spec" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Doctor_Specialization&#xa;PK id&#xa;FK doctor_id&#xa;FK specialization_id" vertex="1">
+          <mxGeometry height="120" width="220" x="60" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="reviews" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Reviews&#xa;PK review_id&#xa;FK appointment_id&#xa;rating" vertex="1">
+          <mxGeometry height="120" width="200" x="360" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="patients" target="appointments">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="doctors" target="appointments">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="departments" target="appointments">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="appointments" target="payments">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="appointments" target="prescriptions">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="medicines" target="prescriptions">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="appointments" target="reviews">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="doctors" target="doctor_spec">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="specializations" target="doctor_spec">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
